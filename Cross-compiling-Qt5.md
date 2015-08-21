@@ -1,0 +1,5 @@
+TODO
+
+Download sources from http://download.qt.io/archive/qt/{DESIRED_QT5_MAJOR_RELEASE_VERSION}/{DESIRED_QT5_MINOR_RELEASE_SUBVERSION}/single/qt-everywhere-opensource-src-{DESIRED_QT5_VERSION_MAJOR_AND_MINOR_RELEASE}.tar.gz
+
+Warning! Do NOT download the ZIP file. I did that for Qt5.3.2 and 4.8.2 and discovered that the configuration files are "damanged" by DOS line endings leading to being unable to configure the build unless you use a tool such as **dos2linux** in order to conver all this garbage to Unix-conform line endings
