@@ -1,4 +1,4 @@
-## Resizing manually
+## Resizing manually - Increasing the root parition
 
 The problem with **raspi-config** is that when you use its resizing feature it expands the root partition for as much free space as you have.
 
