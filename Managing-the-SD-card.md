@@ -8,6 +8,7 @@ This might be a good idea if you want to have the whole free space added to your
 
 **Pros:**
 * A tool that works out-of-the-box and is already preinstalled on Raspbian
+
 **Cons:**
 * No space left for partitioning your SD card in a fashion that suits you
 * Backing up the SD card
@@ -34,6 +35,7 @@ TODO
 
 **Pros:**
 * You don't copy the "extra empty" space. This might not sound as something extraordinary when you copy the data from the SD card to your hard disk or SSD but you will notice a HUGE difference the other way around. After all it does make a difference if you have to copy 4GB instead of 16GB to an SD car
+
 **Cons:**
 * Requires calculations of how much you actually want to copy. An easy workaround here is to round up the numbers. For example if you have 1.7GB of actual data on the SD card you can simply create a 2GB image.
 
