@@ -29,7 +29,11 @@ By default the way Raspbian's kernel boots is to use the UART as a serial consol
 
         dwc_otg.lpm_enable=0 console=tty1 root=/dev/mmcblk0p2 rootfstype=ext4 elevator=deadline rootwait fbcon=map:10 fbcon=font:ProFont6x11 logo.nologo
 
-5. Reboot by typing
+5. Last thing before reboot is to change `/etc/inittab`. Again use a text editor and look for the `ttyAMA0` (in `nano` you can simply press Ctrl+W, enter the previously mentioned string and press enter to go the line where it is used). In most case it will probably be somewhere at the end. All you have to do is comment out the whole line:
+
+        #T0:23:respawn:/sbin/getty -L ttyAMA0 115200 vt100
+
+6. Reboot by typing
 
         sudo reboot
 
