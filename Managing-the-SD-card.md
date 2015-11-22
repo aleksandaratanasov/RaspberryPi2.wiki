@@ -1,8 +1,54 @@
+## Resizing the image on a PC ##
+I have seen multiple tutorials on the Internet about how people add free space to their images but none looked easy enough and not extremely tedious to execute.
+
+    redbaron@debian:~/RASPBERRY_PI_SETUP$ sudo fdisk -lu 2015-09-24-raspbian-jessie.img
+
+    Disk 2015-09-24-raspbian-jessie.img: 6 GiB, 6472859648 bytes, 12642304 sectors
+    Units: sectors of 1 * 512 = 512 bytes
+    Sector size (logical/physical): 512 bytes / 512 bytes
+    I/O size (minimum/optimal): 512 bytes / 512 bytes
+    Disklabel type: dos
+    Disk identifier: 0xba2edfb9
+
+    Device                          Boot  Start     End Sectors Size Id Type
+    2015-09-24-raspbian-jessie.img1        8192  122879  114688  56M  c W95 FAT32 (LBA)
+    2015-09-24-raspbian-jessie.img2      122880 8447999 8325120   4G 83 Linux
+
+Now we can call `dd` to do some low-level magic. Two things are important here for you to remember: *the tool requires `sudo` and also it can basically damage the data on our storage device if we use it incorrectly*. The following command attaches 2GB to the end of your image:
+
+    redbaron@debian:~/RASPBERRY_PI_SETUP$ sudo dd if=/dev/zero bs=1M count=2048 >> 2015-09-24-raspbian-jessie.img
+    2048+0 records in
+    2048+0 records out
+    2147483648 bytes (2.1 GB) copied, 27.5931 s, 77.8 MB/s
+
+What `dd` does here is expand the image. The additional space is unformatted so if we call `fdisk`:
+
+    redbaron@debian:~/RASPBERRY_PI_SETUP$ sudo fdisk -lu 2015-09-24-raspbian-jessie.img
+
+    Disk 2015-09-24-raspbian-jessie.img: 8 GiB, 8620343296 bytes, 16836608 sectors
+    Units: sectors of 1 * 512 = 512 bytes
+    Sector size (logical/physical): 512 bytes / 512 bytes
+    I/O size (minimum/optimal): 512 bytes / 512 bytes
+    Disklabel type: dos
+    Disk identifier: 0xba2edfb9
+
+    Device                          Boot  Start     End Sectors Size Id Type
+    2015-09-24-raspbian-jessie.img1        8192  122879  114688  56M  c W95 FAT32 (LBA)
+    2015-09-24-raspbian-jessie.img2      122880 8447999 8325120   4G 83 Linux
+
+we see two things - the image has a new size (`8 GiB, 8620343296 bytes, 16836608 sectors`) however the second (last) partition is still the same size. At this point we are done. Or are we? Instead of using `raspi-config` to expand the second parition we can actually mount the image on our PC and do this there.
+
+### Expanding the formatted space in the image on a PC ###
+
+TODO
+
+Source: https://wiki.debian.org/RaspberryPi/qemu-user-static 
+
 ## Resizing manually - Increasing the root parition
 
-The problem with **raspi-config** is that when you use its resizing feature it expands the root partition for as much free space as you have.
+The problem with `raspi-config` is that when you use its resizing feature it expands the root partition for as much free space as you have.
 
-*Example:* If you have just installed your image on a 16GB SD card you will have less then 2GB of occupied and 14GB of free space. If you use **raspi-config** the second (root) partition will expand and swallow up those 14GB.
+*Example:* If you have just installed your image on a 16GB SD card you will have less then 2GB of occupied and 14GB of free space. If you use `raspi-config` the second (root) partition will expand and swallow up those 14GB.
 
 This might be a good idea if you want to have the whole free space added to your root partition at the beginning. However this has a few shortcomings:
 
@@ -21,11 +67,11 @@ TODO
 
 ## Backing up
 
-The instructions for writing the Rasbian (or another distro) image to the SD card can be directly taken from the [the official Raspberry Pi documentation](https://www.raspberrypi.org/documentation/installation/installing-images/linux.md). However there are two ways of backing up the contents on your SD card using the `dd` command:
+The instructions for writing the Rasbian (or another distro) image to the SD card can be directly taken from the [the official Raspberry Pi documentation](https://www.raspberrypi.org/documentation/installation/installing-images/linux.md). However there are two ways of backing up the contents on your SD card using the `dd` command.
 
-### Manually copying files
+###  `dd` and manually copying files
 
-### Fully copy
+### `dd` and making a full copy
 
 TODO
 
